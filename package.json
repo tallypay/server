@@ -1,0 +1,74 @@
+{
+  "name": "@tallypay/server",
+  "version": "0.0.3",
+  "description": "Server middleware for x402 payment gating with lifecycle tracing",
+  "license": "MIT",
+  "author": "Luke Davies",
+  "homepage": "https://github.com/tallypay/server#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tallypay/server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tallypay/server/issues"
+  },
+  "keywords": [
+    "x402",
+    "http-402",
+    "payments",
+    "express",
+    "hono",
+    "middleware",
+    "tracing",
+    "tallypay"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    "./express": {
+      "import": "./dist/express.js",
+      "types": "./dist/express.d.ts"
+    },
+    "./hono": {
+      "import": "./dist/hono.js",
+      "types": "./dist/hono.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist .turbo"
+  },
+  "dependencies": {
+    "@tallypay/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "express": ">=4.0.0",
+    "hono": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    },
+    "hono": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/supertest": "^7.2.0",
+    "express": "^5.0.0",
+    "hono": "^4.0.0",
+    "supertest": "^7.2.2",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
